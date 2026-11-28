@@ -1,0 +1,78 @@
+name: mobile-ci
+# Builds the BOS phone app. Run it by hand from the Actions tab (Run workflow), or it runs on pull requests that
+# touch mobile/. Set the repository variable BOS_API_URL (Settings > Secrets and variables > Actions > Variables)
+# to your Cloud Run address, e.g. https://bos-api-xxxxx-el.a.run.app
+on:
+  workflow_dispatch:
+    inputs:
+      sms:
+        description: "Include bank SMS reading (needs Google Play's SMS declaration for a Play release)"
+        type: boolean
+        default: true
+  pull_request:
+    paths: ["mobile/**"]
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: mobile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - name: Check the on-phone payment filter (plain Java, no Android needed)
+        run: |
+          mkdir -p /tmp/pf/src/bos
+          sed 's/__PKG__/bos/' native/android/java/PayFilter.java > /tmp/pf/src/bos/PayFilter.java
+          javac -d /tmp/pf/out /tmp/pf/src/bos/PayFilter.java native/android/test/PayFilterTest.java
+          java -Dpkg=bos -cp /tmp/pf/out PayFilterTest
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - name: Add the Android project (generated, not committed) and BOS's native code
+        run: |
+          if [ ! -d android ]; then flutter create --platforms=android,ios --org in.bos . ; fi
+          python3 scripts/patch_android.py --release ${{ (github.event_name == 'workflow_dispatch' && inputs.sms == false) && '--no-sms' || '' }}
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - name: Sign with the upload key, if the secrets are set (otherwise a debug-signed build for testing)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > android/app/upload.jks
+            printf 'storeFile=upload.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+            python3 scripts/sign_android.py
+          fi
+      - name: Build the APK (to install directly) and the App Bundle (to upload to Google Play)
+        run: |
+          flutter build apk --release --dart-define=BOS_API=${{ vars.BOS_API_URL || 'http://10.0.2.2:8080' }}
+          flutter build appbundle --release --dart-define=BOS_API=${{ vars.BOS_API_URL || 'http://10.0.2.2:8080' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bos-android
+          path: |
+            mobile/build/app/outputs/flutter-apk/app-release.apk
+            mobile/build/app/outputs/bundle/release/app-release.aab
+
+  ios:
+    # Proves the iPhone app compiles. An installable iPhone build needs an Apple Developer account and signing:
+    # see the UPI guide, chapter on the iPhone (Xcode archive or Codemagic, then TestFlight).
+    runs-on: macos-latest
+    defaults:
+      run: { working-directory: mobile }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { channel: stable, cache: true }
+      - run: |
+          if [ ! -d ios ]; then flutter create --platforms=android,ios --org in.bos . ; fi
+          python3 scripts/patch_ios.py
+      - run: flutter pub get
+      - run: flutter build ios --release --no-codesign --dart-define=BOS_API=${{ vars.BOS_API_URL || 'http://localhost:8080' }}

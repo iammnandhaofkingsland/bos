@@ -1,0 +1,35 @@
+# Local stack: Postgres + Redis + the API (with the web console at http://localhost:8080/app).
+#   docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: bos
+      POSTGRES_PASSWORD: bos
+      POSTGRES_DB: bos
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bos"]
+      interval: 3s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+  api:
+    build: ./backend
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      ENV: dev
+      DATABASE_URL: postgresql+asyncpg://bos:bos@db:5432/bos
+      REDIS_URL: redis://redis:6379/0
+      DEMO_MODE: "true"
+      RUN_MIGRATIONS: "1"
+    ports: ["8080:8080"]
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_started }
+volumes:
+  pgdata:

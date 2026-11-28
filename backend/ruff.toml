@@ -1,0 +1,14 @@
+line-length = 140
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = [
+  "B008",   # FastAPI's Depends() in defaults is the framework's pattern
+  "E501",   # long lines are fine for lexicon tables
+  "E731",   # small lambdas read better in a few places
+  "E702",   # the seed script keeps paired statements on one line
+]
+
+[lint.per-file-ignores]
+"tests/*" = ["E402"]

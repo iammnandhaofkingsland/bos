@@ -1,0 +1,457 @@
+[
+ [
+  "kirana",
+  "en",
+  "Ramesh took 10 kg rice and 5 litres oil on credit",
+  "executed",
+  "10 kg Rice, 5 l Cooking Oil to Ramesh Kumar on credit, ₹1,295. Ramesh Kumar now owes ₹5,980."
+ ],
+ [
+  "kirana",
+  "hi",
+  "Ramesh ko 10 kilo chawal aur 5 litre tel udhaar diya",
+  "executed",
+  "Ramesh Kumar को 10 किलो चावल, 5 लीटर तेल, ₹1,295 उधार में दर्ज। अब Ramesh Kumar पर कुल ₹7,275 बाकी है।"
+ ],
+ [
+  "kirana",
+  "hi",
+  "Suresh ne 2000 UPI se diye",
+  "executed",
+  "Suresh Patel से ₹2,000 मिले। हिसाब पूरा साफ़।"
+ ],
+ [
+  "kirana",
+  "en",
+  "Anita paid 500 cash",
+  "executed",
+  "Received ₹500 from Anita Sharma. ₹2,931 still due."
+ ],
+ [
+  "kirana",
+  "en",
+  "Sold 2 packets milk and 1 kg sugar for cash",
+  "executed",
+  "Sale recorded: 2 packet Milk, 1 kg Sugar, ₹105, paid by cash."
+ ],
+ [
+  "kirana",
+  "hi",
+  "aaj kitni bikri hui?",
+  "answered",
+  "आज की बिक्री ₹2,695, 3 बिल, मुनाफ़ा ₹321।"
+ ],
+ [
+  "kirana",
+  "en",
+  "How much profit today?",
+  "answered",
+  "Today's profit is ₹321 on sales of ₹2,695."
+ ],
+ [
+  "kirana",
+  "en",
+  "Who owes me the most?",
+  "answered",
+  "₹12,646 is outstanding from 6 customers. Highest: Ramesh Kumar ₹7,275."
+ ],
+ [
+  "kirana",
+  "hi",
+  "Ramesh ka kitna baaki hai?",
+  "answered",
+  "Ramesh Kumar पर ₹7,275 बाकी है।"
+ ],
+ [
+  "kirana",
+  "en",
+  "Which items are low?",
+  "answered",
+  "Running low: Sugar, Tea Powder."
+ ],
+ [
+  "kirana",
+  "en",
+  "How much rice is left?",
+  "answered",
+  "Rice: 184.04 kg in stock."
+ ],
+ [
+  "kirana",
+  "en",
+  "Paid rent 15000",
+  "executed",
+  "Expense recorded: rent, ₹15,000."
+ ],
+ [
+  "kirana",
+  "hi",
+  "bijli ka bill 1850 diya",
+  "executed",
+  "खर्च दर्ज: बिजली, ₹1,850।"
+ ],
+ [
+  "kirana",
+  "en",
+  "Bought 50 kg sugar from Gupta Wholesale for 2100 on credit",
+  "executed",
+  "Purchase recorded: 50 kg Sugar from Gupta Wholesale, ₹2,100 (credit). You now owe Gupta Wholesale ₹2,100."
+ ],
+ [
+  "kirana",
+  "en",
+  "Added 20 packets milk to stock",
+  "executed",
+  "Added to stock: 20 packet Milk."
+ ],
+ [
+  "kirana",
+  "kn",
+  "ರಮೇಶ್‌ಗೆ 5 ಕೆಜಿ ಅಕ್ಕಿ ಸಾಲಕ್ಕೆ ಕೊಟ್ಟೆ",
+  "executed",
+  "Ramesh Kumar ಅವರಿಗೆ 5 ಕೆಜಿ ಅಕ್ಕಿ, ₹260 ಸಾಲದಲ್ಲಿ ದಾಖಲಾಯಿತು. ಈಗ ಒಟ್ಟು ಬಾಕಿ ₹7,535."
+ ],
+ [
+  "kirana",
+  "kn",
+  "ಇಂದು ಎಷ್ಟು ಮಾರಾಟ?",
+  "answered",
+  "ಇಂದಿನ ಮಾರಾಟ ₹2,955, 4 ಬಿಲ್‌ಗಳು, ಲಾಭ −₹16,494."
+ ],
+ [
+  "kirana",
+  "kn",
+  "ರಮೇಶ್ ಎಷ್ಟು ಬಾಕಿ ಕೊಡಬೇಕು?",
+  "answered",
+  "Ramesh Kumar ಅವರಿಂದ ₹7,535 ಬಾಕಿ ಇದೆ."
+ ],
+ [
+  "kirana",
+  "ta",
+  "ரமேஷுக்கு 5 கிலோ அரிசி கடனுக்கு கொடுத்தேன்",
+  "executed",
+  "Ramesh Kumar-க்கு 5 கிலோ அரிசி, ₹260 கடனில் பதிவு செய்யப்பட்டது. இப்போது மொத்த நிலுவை ₹7,795."
+ ],
+ [
+  "kirana",
+  "ta",
+  "இன்று எவ்வளவு லாபம்?",
+  "answered",
+  "இன்றைய லாபம் −₹16,459, விற்பனை ₹3,215."
+ ],
+ [
+  "kirana",
+  "te",
+  "రమేష్‌కు 5 కిలో బియ్యం అప్పుకు ఇచ్చాను",
+  "executed",
+  "Ramesh Kumarకి 5 కిలో బియ్యం, ₹260 అప్పుగా నమోదు చేశాం. ఇప్పుడు మొత్తం బాకీ ₹8,055."
+ ],
+ [
+  "kirana",
+  "te",
+  "ఈ రోజు అమ్మకాలు ఎంత?",
+  "answered",
+  "ఈ రోజు అమ్మకాలు ₹3,475, 6 బిల్లులు, లాభం −₹16,424."
+ ],
+ [
+  "kirana",
+  "ml",
+  "ഇന്ന് എത്ര വിൽപ്പന?",
+  "answered",
+  "ഇന്നത്തെ വിൽപ്പന ₹3,475, 6 ബില്ലുകൾ, ലാഭം −₹16,424."
+ ],
+ [
+  "kirana",
+  "mr",
+  "आज किती नफा झाला?",
+  "answered",
+  "आजचा नफा −₹16,424, विक्री ₹3,475."
+ ],
+ [
+  "kirana",
+  "bn",
+  "আজ কত বিক্রি হলো?",
+  "answered",
+  "আজকের বিক্রি ₹3,475, 6টি বিল, লাভ −₹16,424।"
+ ],
+ [
+  "kirana",
+  "hi",
+  "राजू को 2 किलो चीनी उधार दी",
+  "executed",
+  "नया ग्राहक राजू जोड़ा। राजू को 2 किलो चीनी, ₹90 उधार में दर्ज। अब राजू पर कुल ₹90 बाकी है।"
+ ],
+ [
+  "construction",
+  "en",
+  "Sold 20 bags cement to Sri Sai Constructions on credit",
+  "executed",
+  "20 bag UltraTech Cement 50kg to Sri Sai Constructions on credit, ₹8,400. Sri Sai Constructions now owes ₹42,958."
+ ],
+ [
+  "construction",
+  "en",
+  "Sold 300 bags cement to Prakash Constructions for 1 lakh 26 thousand",
+  "needs_confirmation",
+  "Only 260 bag in stock for UltraTech Cement 50kg. Please confirm: sale, 300 bag UltraTech Cement 50kg, Prakash Constructions, ₹1,26,000, credit. Shall I record it? Say yes."
+ ],
+ [
+  "construction",
+  "en",
+  "Sri Sai Constructions paid 25000 by bank",
+  "executed",
+  "Received ₹25,000 from Sri Sai Constructions. ₹17,958 still due."
+ ],
+ [
+  "construction",
+  "en",
+  "Who owes me the most?",
+  "answered",
+  "₹2,59,927 is outstanding from 5 customers. Highest: Green Homes Pvt Ltd ₹35,715."
+ ],
+ [
+  "construction",
+  "en",
+  "How much cement is left?",
+  "answered",
+  "UltraTech Cement 50kg: -40 bag in stock."
+ ],
+ [
+  "construction",
+  "hi",
+  "aaj ki bikri kitni hai?",
+  "answered",
+  "आज की बिक्री ₹1,34,400, 2 बिल, मुनाफ़ा ₹11,200।"
+ ],
+ [
+  "construction",
+  "en",
+  "Bought 100 bags cement from Karnataka Cement Agencies on credit",
+  "executed",
+  "Purchase recorded: 100 bag UltraTech Cement 50kg from Karnataka Cement Agencies, ₹38,500 (credit). You now owe Karnataka Cement Agencies ₹38,500. Running low: UltraTech Cement 50kg."
+ ],
+ [
+  "construction",
+  "kn",
+  "ಇಂದು ಎಷ್ಟು ಮಾರಾಟ?",
+  "answered",
+  "ಇಂದಿನ ಮಾರಾಟ ₹1,34,400, 2 ಬಿಲ್‌ಗಳು, ಲಾಭ ₹11,200."
+ ],
+ [
+  "wholesale",
+  "en",
+  "Order from Sharma Stores for 20 cartons of biscuits",
+  "executed",
+  "Order SO-261128-001 for Sharma Stores: 20 carton Parle-G Biscuits Carton, ₹23,000. Invoice INV-261128-001 created and added to the delivery queue."
+ ],
+ [
+  "wholesale",
+  "en",
+  "How many orders are pending?",
+  "answered",
+  "4 orders are waiting for delivery, worth ₹64,470."
+ ],
+ [
+  "wholesale",
+  "hi",
+  "Gupta Kirana ko 10 carton biscuit ka order",
+  "executed",
+  "Gupta Kirana का ऑर्डर SO-261128-002: 10 कार्टन Parle-G Biscuits Carton, ₹11,500। बिल INV-261128-002 बना और डिलीवरी लाइन में जोड़ा।"
+ ],
+ [
+  "wholesale",
+  "en",
+  "Sharma Stores paid 10000 by UPI",
+  "executed",
+  "Received ₹10,000 from Sharma Stores. ₹1,55,380 still due."
+ ],
+ [
+  "wholesale",
+  "en",
+  "Which items are low?",
+  "answered",
+  "Running low: Colgate 100g Carton, Maggi Noodles Carton, Parle-G Biscuits Carton, Surf Excel 1kg Carton, Tata Salt Carton."
+ ],
+ [
+  "wholesale",
+  "mr",
+  "आज किती विक्री झाली?",
+  "answered",
+  "आजची विक्री ₹34,500, 2 बिले, नफा ₹3,300."
+ ],
+ [
+  "manufacturing",
+  "hi",
+  "Export order ke 500 shirts aaj bane",
+  "executed",
+  "Export order के लिए 500 शर्ट दर्ज। 5000 में से 3700 पूरे (74%)।"
+ ],
+ [
+  "manufacturing",
+  "en",
+  "How is the export order going?",
+  "answered",
+  "Export order: 3700 of 5000 done (74%)."
+ ],
+ [
+  "manufacturing",
+  "hi",
+  "Export order kaisa chal raha hai?",
+  "answered",
+  "Export order: 5000 में से 3700 पूरे (74%)।"
+ ],
+ [
+  "manufacturing",
+  "en",
+  "Domestic order 200 trousers done today",
+  "executed",
+  "200 Trousers logged for the Domestic order. 1100 of 1500 done (73%)."
+ ],
+ [
+  "manufacturing",
+  "en",
+  "Bought 500 meters cotton fabric from Arvind Mills on credit",
+  "executed",
+  "Purchase recorded: 500 m Cotton Fabric from Arvind Mills, ₹47,500 (credit). You now owe Arvind Mills ₹47,500."
+ ],
+ [
+  "manufacturing",
+  "ta",
+  "இன்று எவ்வளவு லாபம்?",
+  "answered",
+  "இன்றைய லாபம் ₹0, விற்பனை ₹0."
+ ],
+ [
+  "logistics",
+  "en",
+  "Truck KA01AB1234 delivered to Hyderabad",
+  "executed",
+  "KA01AB1234 delivered in Hyderabad. Trips completed today: 1; fleet utilisation 60%."
+ ],
+ [
+  "logistics",
+  "en",
+  "How many trucks are on the road?",
+  "answered",
+  "2 vehicles on the road; trips completed today: 1."
+ ],
+ [
+  "logistics",
+  "en",
+  "Paid diesel 8000",
+  "executed",
+  "Expense recorded: fuel, ₹8,000."
+ ],
+ [
+  "logistics",
+  "te",
+  "ఈ రోజు అమ్మకాలు ఎంత?",
+  "answered",
+  "ఈ రోజు అమ్మకాలు ₹28,000, 1 బిల్లులు, లాభం ₹20,000."
+ ],
+ [
+  "logistics",
+  "en",
+  "Who owes me the most?",
+  "answered",
+  "₹4,32,600 is outstanding from 4 customers. Highest: Deccan Steel Traders ₹1,25,720."
+ ],
+ [
+  "medical",
+  "en",
+  "Which medicines are expiring?",
+  "answered",
+  "Expiring within 60 days: Amoxicillin 500 (35d), Cough Syrup 100ml (49d)."
+ ],
+ [
+  "medical",
+  "en",
+  "Sold 10 strips Dolo 650 to Apollo Clinic",
+  "executed",
+  "Added Apollo Clinic as a new customer. 10 strip Dolo 650 to Apollo Clinic on credit, ₹310. Apollo Clinic now owes ₹310."
+ ],
+ [
+  "medical",
+  "en",
+  "Which medicines are low?",
+  "answered",
+  "Running low: Amoxicillin 500, Insulin Pen, Vitamin C Tablets."
+ ],
+ [
+  "medical",
+  "en",
+  "How much Paracetamol 500 is left?",
+  "answered",
+  "Paracetamol 500: 900 strip in stock."
+ ],
+ [
+  "medical",
+  "bn",
+  "আজ কত বিক্রি হলো?",
+  "answered",
+  "আজকের বিক্রি ₹310, 1টি বিল, লাভ ₹90।"
+ ],
+ [
+  "textile",
+  "en",
+  "Sold 200 meters cotton fabric to Fashion Hub on credit",
+  "executed",
+  "Added Fashion Hub as a new customer. 200 m Cotton Fabric to Fashion Hub on credit, ₹24,000. Fashion Hub now owes ₹24,000."
+ ],
+ [
+  "textile",
+  "ta",
+  "இன்று எவ்வளவு லாபம்?",
+  "answered",
+  "இன்றைய லாபம் ₹6,400, விற்பனை ₹24,000."
+ ],
+ [
+  "textile",
+  "en",
+  "Who owes me the most?",
+  "answered",
+  "₹1,61,357 is outstanding from 4 customers. Highest: Lakshmi Silks ₹63,425."
+ ],
+ [
+  "retail",
+  "en",
+  "Sold 3 notebooks and 2 pens for cash",
+  "executed",
+  "Sale recorded: 3 Notebook, 2 Ball Pen, ₹210, paid by cash."
+ ],
+ [
+  "retail",
+  "en",
+  "How much profit today?",
+  "answered",
+  "Today's profit is ₹66 on sales of ₹210."
+ ],
+ [
+  "retail",
+  "en",
+  "Which items are low?",
+  "answered",
+  "Running low: A4 Paper Ream, Geometry Box, School Bag, Water Bottle."
+ ],
+ [
+  "services",
+  "en",
+  "AC service for Mehta 1500 paid by UPI",
+  "executed",
+  "Sale recorded: 1 AC Service, ₹1,500, paid by UPI."
+ ],
+ [
+  "services",
+  "en",
+  "Wiring repair for Kumar 3500 on credit",
+  "executed",
+  "Added Kumar as a new customer. 1 Wiring Repair to Kumar on credit, ₹3,500. Kumar now owes ₹3,500."
+ ],
+ [
+  "services",
+  "en",
+  "How much did I earn today?",
+  "answered",
+  "Today's sales are ₹5,000 from 2 bills, with ₹3,450 profit."
+ ]
+]

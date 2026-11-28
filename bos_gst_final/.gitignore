@@ -1,0 +1,39 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*-key.json
+service-account*.json
+infra/gcp/env.local.sh
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+# flutter
+mobile/.dart_tool/
+mobile/build/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/android/local.properties
+mobile/android/.gradle/
+mobile/android/app/release/
+*.jks
+*.keystore
+mobile/android/key.properties
+# editors / OS
+.DS_Store
+.idea/
+.vscode/
+
+# copies kept by tools/apply_update.py
+_update_backup_*/
+UPDATE_REPORT.txt
+
+# Android signing: never commit
+*.jks
+*.keystore
+key.properties

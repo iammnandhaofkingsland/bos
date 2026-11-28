@@ -1,0 +1,50 @@
+name: deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["backend/**"]
+permissions:
+  contents: read
+  id-token: write          # lets GitHub prove its identity to Google (no stored keys)
+concurrency: { group: deploy, cancel-in-progress: false }
+jobs:
+  test:
+    uses: ./.github/workflows/backend-ci.yml
+  deploy:
+    needs: test
+    # skipped until the four GCP_* repository variables exist (build guide, Phase 5)
+    if: ${{ vars.GCP_PROJECT_ID != '' && vars.GCP_WIF_PROVIDER != '' }}
+    runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: ${{ vars.GCP_REGION }}
+      SERVICE: bos-api
+      IMAGE: ${{ vars.GCP_REGION }}-docker.pkg.dev/${{ vars.GCP_PROJECT_ID }}/bos/bos-api:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA }}
+      - uses: google-github-actions/setup-gcloud@v2
+      - name: Build image with Cloud Build
+        run: gcloud builds submit backend --tag "$IMAGE" --project "$PROJECT_ID" --suppress-logs
+      - name: Deploy to Cloud Run
+        run: |
+          SECRETS="DATABASE_URL=DATABASE_URL:latest,JWT_SECRET=JWT_SECRET:latest"
+          for opt in ANTHROPIC_API_KEY SARVAM_API_KEY TWOFACTOR_API_KEY; do
+            if gcloud secrets describe "$opt" --project "$PROJECT_ID" >/dev/null 2>&1; then SECRETS="$SECRETS,$opt=$opt:latest"; fi
+          done
+          SIGNIN="OTP_ON_SCREEN=always"     # test mode: the sign-in code is shown on screen, and the screen says so
+          if gcloud secrets describe TWOFACTOR_API_KEY --project "$PROJECT_ID" >/dev/null 2>&1; then SIGNIN="SMS_PROVIDER=2factor,OTP_ON_SCREEN=never"; fi
+          gcloud run deploy "$SERVICE" --image "$IMAGE" --region "$REGION" --project "$PROJECT_ID" \
+            --service-account "bos-run@${PROJECT_ID}.iam.gserviceaccount.com" \
+            --add-cloudsql-instances "${PROJECT_ID}:${REGION}:bos-pg" \
+            --set-secrets "$SECRETS" \
+            --set-env-vars "ENV=prod,DEMO_MODE=true,RUN_MIGRATIONS=1,GCP_PROJECT=${PROJECT_ID},${SIGNIN}" \
+            --min-instances 1 --max-instances 1 --cpu-boost --allow-unauthenticated
+      - name: Smoke test
+        run: |
+          URL=$(gcloud run services describe "$SERVICE" --region "$REGION" --project "$PROJECT_ID" --format 'value(status.url)')
+          for i in 1 2 3 4 5; do curl -fsS "$URL/readyz" && exit 0; sleep 5; done; exit 1

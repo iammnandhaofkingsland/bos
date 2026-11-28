@@ -1,0 +1,48 @@
+name: bos_mobile
+description: BOS (Bharat VoiceOS) - run your business by talking. Android and iPhone app for the BOS API.
+publish_to: "none"
+version: 1.1.0+2
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.2
+  shared_preferences: ^2.3.2
+  speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.0
+  url_launcher: ^6.3.0
+  webview_flutter: ^4.10.0
+  webview_flutter_android: ^4.3.0
+  webview_flutter_wkwebview: ^3.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/i18n.json
+    - assets/bridge.js
+  fonts:
+    - family: HankenGrotesk
+      fonts: [{ asset: assets/fonts/HankenGrotesk-Variable.ttf }]
+    - family: AnekLatin
+      fonts: [{ asset: assets/fonts/AnekLatin-Variable.ttf }]
+    - family: AnekDevanagari
+      fonts: [{ asset: assets/fonts/AnekDevanagari-Variable.ttf }]
+    - family: AnekKannada
+      fonts: [{ asset: assets/fonts/AnekKannada-Variable.ttf }]
+    - family: AnekTamil
+      fonts: [{ asset: assets/fonts/AnekTamil-Variable.ttf }]
+    - family: AnekTelugu
+      fonts: [{ asset: assets/fonts/AnekTelugu-Variable.ttf }]
+    - family: AnekMalayalam
+      fonts: [{ asset: assets/fonts/AnekMalayalam-Variable.ttf }]
+    - family: AnekBangla
+      fonts: [{ asset: assets/fonts/AnekBangla-Variable.ttf }]

@@ -1,0 +1,129 @@
+/* BOS motion layer. One orchestrated moment per screen (the mesh card and its numbers on Home, the agents
+   ticking in Talk, the orb while listening); everything else answers a tap. All of it switches off for
+   people who ask for less motion (the block at the end). */
+
+@property --spin { syntax: "<angle>"; inherits: true; initial-value: 0deg; }
+
+/* ---------- screens slide in from the side you move towards ---------- */
+.view.on { animation: view-in .42s var(--ease) both; }
+.view.on.from-right { animation-name: view-right; }
+.view.on.from-left { animation-name: view-left; }
+@keyframes view-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes view-right { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+@keyframes view-left { from { opacity: 0; transform: translateX(-26px); } to { opacity: 1; transform: none; } }
+.app.enter .top, .app.enter .tabs, .app.enter .dock { animation: chrome-in .6s var(--ease) both; }
+.app.enter .tabs, .app.enter .dock { animation-name: chrome-up; animation-delay: .08s; }
+@keyframes chrome-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes chrome-up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+/* ---------- staggered entrance of a freshly drawn screen ---------- */
+.stagger > * { animation: rise-in .55s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.stagger-kids > * { animation: pop-in .5s var(--spring) both; animation-delay: calc(140ms + var(--i, 0) * 55ms); }
+.rise > * { animation: rise-in .45s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
+@keyframes rise-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pop-in { from { opacity: 0; transform: translateY(10px) scale(.94); } to { opacity: 1; transform: none; } }
+
+/* ---------- the mesh card drifts slowly; its glow follows ---------- */
+.mesh { animation: mesh-drift 14s ease-in-out infinite alternate; }
+@keyframes mesh-drift { 0% { background-position: 0% 0%; } 50% { background-position: 100% 30%; } 100% { background-position: 40% 100%; } }
+.mesh svg.spark polyline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s .35s var(--ease) forwards; }
+.mesh svg.spark circle { opacity: 0; animation: fade .3s 1.6s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fade { to { opacity: 1; } }
+
+/* ---------- the coral microphone breathes ---------- */
+.fab::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--coral); z-index: -1; animation: fab-breathe 2.8s ease-out infinite; }
+@keyframes fab-breathe { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.55); opacity: 0; } }
+
+/* ---------- bars, gauges, lines draw themselves ---------- */
+.bar i { animation: bar-fill .9s var(--ease) both; animation-delay: calc(200ms + var(--i, 0) * 40ms); }
+@keyframes bar-fill { from { transform: scaleX(0); } }
+.tile .bars i { animation: bar-up .8s var(--spring) both; animation-delay: calc(260ms + var(--i, 0) * 50ms); }
+@keyframes bar-up { from { transform: scaleY(0); } }
+.ring-draw { animation: ring-draw 1.3s var(--ease) both .2s; }
+@keyframes ring-draw { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: var(--off); } }
+polyline.draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.2s var(--ease) forwards .15s; }
+.chart .fc { opacity: 0; animation: fade .4s 1.2s forwards; }
+.chart .dot-in { opacity: 0; animation: fade .3s 1.3s forwards; }
+.gbar { transform-box: fill-box; transform-origin: bottom; animation: bar-up .7s var(--spring) both; animation-delay: calc(var(--i, 0) * 30ms); }
+
+/* ---------- segmented control and tabs ---------- */
+.tab i { transition: background .25s, color .25s, transform .3s var(--spring); }
+.tab.on i { transform: translateY(-2px); }
+
+/* ---------- talk: the reply writes itself in, receipts rise, the slip settles ---------- */
+.you { animation: you-in .4s var(--spring) both; }
+@keyframes you-in { from { opacity: 0; transform: translateX(16px) scale(.97); } to { opacity: 1; transform: none; } }
+.bos { animation: rise-in .4s var(--ease) both; }
+.reply .w { opacity: 0; animation: word .35s var(--ease) forwards; animation-delay: calc(var(--k) * 28ms); }
+@keyframes word { from { opacity: 0; filter: blur(4px); } to { opacity: 1; filter: none; } }
+.pipe .ph i { animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(.6); opacity: .5; } }
+.stages .hot b { animation: hot .7s ease-in-out infinite alternate; }
+@keyframes hot { to { box-shadow: 0 0 0 6px rgba(245,245,247,.12); } }
+.bos.burst .slip { animation: settle .6s var(--spring); }
+@keyframes settle { 0% { transform: scale(.98); } 60% { transform: scale(1.01); } 100% { transform: none; } }
+.slip.hold { animation: hold 1.6s ease-in-out 2; }
+@keyframes hold { 50% { box-shadow: 0 0 0 4px rgba(255,182,92,.18); } }
+.slip.fail { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.receipt.voided { animation: void .5s var(--ease); }
+@keyframes void { 50% { transform: scale(.98); opacity: .6; } }
+.kstrip > div.flash { animation: flash .9s var(--ease); }
+@keyframes flash { 30% { transform: scale(1.05); box-shadow: 0 0 0 4px rgba(255,255,255,.2); } }
+.kdelta { position: absolute; right: 8px; top: -6px; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--text); color: var(--ink);
+  animation: kdelta 1.6s var(--ease) forwards; pointer-events: none; }
+.kdelta.neg { background: var(--pink); }
+@keyframes kdelta { 0% { opacity: 0; transform: translateY(8px); } 20% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
+
+/* ---------- recorder: grows out of the mic you tapped, folds into the send button ---------- */
+.listen { clip-path: circle(0 at var(--ox, 50%) var(--oy, 92%)); }
+.listen.on { animation: rec-open .55s var(--ease) forwards; }
+.listen.closing { animation: rec-close .45s var(--ease) forwards; }
+@keyframes rec-open { from { clip-path: circle(0 at var(--ox, 50%) var(--oy, 92%)); } to { clip-path: circle(150% at var(--ox, 50%) var(--oy, 92%)); } }
+@keyframes rec-close { from { clip-path: circle(150% at var(--cx, 50%) var(--cy, 92%)); } to { clip-path: circle(0 at var(--cx, 50%) var(--cy, 92%)); } }
+.listen .orb-core { animation: spin 6s linear infinite; }
+@keyframes spin { to { --spin: 360deg; } }
+.listen .orb { animation: orb-float 5s ease-in-out infinite; }
+@keyframes orb-float { 50% { translate: 0 -6px; } }
+.listen .halo { animation: halo 3s ease-out infinite; }
+.listen .halo.h2 { animation-delay: 1.5s; }
+@keyframes halo { from { transform: scale(.8); opacity: .8; } to { transform: scale(1.35); opacity: 0; } }
+.listen.thinking .orb-core { animation-duration: 1.2s; filter: blur(6px) saturate(1.4); }
+.listen.thinking .wave i { --h: .08 !important; }
+.rec-live i { animation: pulse 1.2s ease-in-out infinite; }
+.heard .w { display: inline; animation: word .3s var(--ease); }
+.heard .w.still { animation: none; }
+
+/* ---------- sheet children, toast, onboarding ---------- */
+.sheet.on #sheetBody > * { animation: rise-in .4s var(--ease) both; animation-delay: calc(80ms + var(--i, 0) * 35ms); }
+.ob.go-fwd > * { animation: ob-fwd .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.ob.go-back > * { animation: ob-back .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+@keyframes ob-fwd { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes ob-back { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
+.langs > *, .types > *, .paths > * { animation: pop-in .45s var(--spring) both; animation-delay: calc(120ms + var(--j, 0) * 35ms); }
+.otp input.pop { animation: pop .25s var(--spring); }
+@keyframes pop { 50% { transform: scale(1.1); } }
+.otp.bad { animation: shake .4s; }
+.otp.good input { animation: good .5s var(--spring) both; animation-delay: calc(var(--j, 0) * 45ms); }
+@keyframes good { 50% { transform: translateY(-6px); background: var(--lime); color: var(--ink); } 100% { background: var(--lime); color: var(--ink); } }
+
+/* ---------- splash ---------- */
+.sp-orb { animation: spin-orb 2.4s linear infinite, pop-in .7s var(--spring) both; }
+@keyframes spin-orb { to { transform: rotate(360deg); } }
+.sp-word { animation: rise-in .6s .15s var(--ease) both; }
+.sp-tag { animation: rise-in .6s .3s var(--ease) both; }
+.splash.out { animation: splash-out .7s var(--ease) forwards; }
+@keyframes splash-out { to { opacity: 0; transform: scale(1.06); visibility: hidden; } }
+
+/* ---------- skeleton and spinner ---------- */
+.skel { animation: shimmer 1.3s linear infinite; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.spinner { display: inline-block; width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid rgba(16,16,20,.25); border-top-color: var(--ink); animation: spin-orb .7s linear infinite; }
+.speak.playing svg { animation: pulse .9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .listen.on { clip-path: none; }
+  .mesh, .fab::before, .listen .orb-core, .listen .halo, .sp-orb { animation: none !important; }
+}

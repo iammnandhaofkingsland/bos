@@ -1,0 +1,32 @@
+# Alternative to 04_deploy.sh: build, test and deploy entirely in Cloud Build.
+#   gcloud builds submit --config infra/gcp/cloudbuild.yaml --substitutions _REGION=asia-south1 .
+substitutions:
+  _REGION: asia-south1
+  _SERVICE: bos-api
+  _REPO: bos
+  _SQL_INSTANCE: bos-pg
+steps:
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID", "backend"]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: ["push", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID"]
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: gcloud
+    args:
+      - run
+      - deploy
+      - ${_SERVICE}
+      - --image=${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID
+      - --region=${_REGION}
+      - --service-account=bos-run@$PROJECT_ID.iam.gserviceaccount.com
+      - --add-cloudsql-instances=$PROJECT_ID:${_REGION}:${_SQL_INSTANCE}
+      - --set-secrets=DATABASE_URL=DATABASE_URL:latest,JWT_SECRET=JWT_SECRET:latest
+      - --set-env-vars=ENV=prod,DEMO_MODE=true,RUN_MIGRATIONS=1,GCP_PROJECT=$PROJECT_ID,OTP_ON_SCREEN=always
+      - --min-instances=1
+      - --max-instances=1
+      - --allow-unauthenticated
+images:
+  - ${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/${_SERVICE}:$BUILD_ID

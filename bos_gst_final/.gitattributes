@@ -1,0 +1,14 @@
+# Keep line endings stable between Windows laptops, Cloud Shell and GitHub Actions.
+* text=auto
+*.sh      text eol=lf
+*.py      text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+Dockerfile text eol=lf
+Makefile  text eol=lf
+*.ps1     text eol=crlf
+*.bat     text eol=crlf
+*.ttf     binary
+*.png     binary
+*.jpg     binary
+*.jks     binary
