@@ -1261,7 +1261,7 @@ function openRecorder(e, opts = {}) {
   ov.removeAttribute("aria-hidden"); ov.inert = false; $("#app").inert = true; setTimeout(() => $("#listenOrb")?.focus({ preventScroll: true }), 60);
   recT0 = Date.now(); $("#recTime").textContent = "0:00"; clearInterval(recTimer);
   recTimer = setInterval(() => { const sec = Math.floor((Date.now() - recT0) / 1000); $("#recTime").textContent = `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, "0")}`; }, 250);
-  startMeter();
+  startMeter(opts);
 }
 async function closeRecorder(text, then) {
   const ov = $("#listen"); clearInterval(recTimer); stopMeter();
@@ -1278,16 +1278,18 @@ function showHeard(final, interim = "") {
   h.innerHTML = words.map((w, i) => `<span class="w${i < heardCount ? " still" : ""}${i >= nFinal ? " interim" : ""}">${esc(w)} </span>`).join("");
   heardCount = words.length; h.scrollTop = h.scrollHeight;
 }
-async function startMeter() {
+async function startMeter(opts = {}) {
   stopMeter();
-  const m = (meter = { bump: 0, raf: 0, synth: true, floor: .05 });
+  const m = (meter = { bump: 0, raf: 0, synth: true, floor: .05, ownsStream: false });
   try {
-    if (navigator.mediaDevices?.getUserMedia && !window.BOSNative) {   // in the phone app the native recogniser owns the mic
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-      if (meter !== m) { stream.getTracks().forEach((x) => x.stop()); return; }
+    // On Android (and in the native phone app), Google's Speech Recognition service owns the mic; calling
+    // getUserMedia at the same time causes "cannot record now as Chrome/Opera is recording".
+    if (opts.stream || (opts.micMeter !== false && navigator.mediaDevices?.getUserMedia && !window.BOSNative)) {
+      const stream = opts.stream || await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      if (meter !== m) { if (!opts.stream) stream.getTracks().forEach((x) => x.stop()); return; }
       const ctx = new (window.AudioContext || window.webkitAudioContext)(), an = ctx.createAnalyser();
       an.fftSize = 128; an.smoothingTimeConstant = .7; ctx.createMediaStreamSource(stream).connect(an);
-      Object.assign(m, { stream, ctx, an, data: new Uint8Array(an.frequencyBinCount), synth: false });
+      Object.assign(m, { stream, ctx, an, data: new Uint8Array(an.frequencyBinCount), synth: false, ownsStream: !opts.stream });
     }
   } catch { /* no microphone permission here: the waveform follows the words instead */ }
   const bars = $$("#wave i"), ov = $("#listen"), mid = (WAVE_N - 1) / 2;
@@ -1314,7 +1316,9 @@ async function startMeter() {
 }
 function stopMeter() {
   if (!meter) return;
-  cancelAnimationFrame(meter.raf); meter.stream?.getTracks().forEach((x) => x.stop()); meter.ctx?.close?.().catch?.(() => {}); meter = null;
+  cancelAnimationFrame(meter.raf);
+  if (meter.ownsStream) meter.stream?.getTracks().forEach((x) => x.stop());
+  meter.ctx?.close?.().catch?.(() => {}); meter = null;
   $("#listen").style.setProperty("--lvl", 0);
 }
 /* the countdown shared by both ways of listening */
@@ -1338,8 +1342,8 @@ function startListening(e, opts = {}) {
   stopSpeaking();
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SR) return serverRecord(e, opts);
-  openRecorder(e, opts);
-  const android = /Android/i.test(navigator.userAgent);      // Android repeats words in continuous mode: listen phrase by phrase there
+  const android = /Android/i.test(navigator.userAgent);      // Android repeats words in continuous mode and delegates mic to Google Speech Services
+  openRecorder(e, { ...opts, micMeter: !android });
   const L = (LS = { committed: "", session: "", interim: "", started: Date.now(), lastHeard: Date.now(), heardAny: false, done: false, rec: null, restarts: 0, fatal: null });
   const all = () => [L.committed, L.session, L.interim].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
   let ended = null;
@@ -1405,7 +1409,7 @@ async function serverRecord(e, opts = {}) {
         catch (er) { S.convo = S.convo.filter((x) => x !== you && x !== bos); renderTalk(); toast(er.message); }
       });
     };
-    openRecorder(e, opts); $("#heard").innerHTML = `<span class="w">${esc(t("listening"))}</span>`;
+    openRecorder(e, { ...opts, stream }); $("#heard").innerHTML = `<span class="w">${esc(t("listening"))}</span>`;
     const finish = () => { if (L.done) return; L.done = true; mrec?.stop(); };
     // the meter marks sound; the first sound counts as "heard"
     const watch = setInterval(() => { if (L.lastSound) { L.heardAny = true; clearInterval(watch); } }, 100);
