@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BOS — Bharat VoiceOS · Round 2 Pitch Deck</title>
+<style>
+  @page {
+    size: 13.333in 7.5in;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0b0b0e;
+    color: #f4f6f4;
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+  }
+  .slide {
+    width: 13.333in;
+    height: 7.5in;
+    padding: 0.58in 0.72in;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: radial-gradient(circle at 88% 14%, rgba(205, 245, 70, 0.12), transparent 40%),
+                radial-gradient(circle at 12% 88%, rgba(91, 108, 255, 0.14), transparent 44%),
+                #0b0b0e;
+    break-after: page;
+    page-break-after: always;
+  }
+  .slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9da3ae;
+  }
+  .pill {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    background: rgba(205, 245, 70, 0.14);
+    color: #cdf546;
+    border: 1px solid rgba(205, 245, 70, 0.35);
+  }
+  .pill.pink {
+    background: rgba(255, 79, 147, 0.14);
+    color: #ff84b3;
+    border-color: rgba(255, 79, 147, 0.35);
+  }
+  .pill.teal {
+    background: rgba(65, 224, 198, 0.14);
+    color: #5cebd3;
+    border-color: rgba(65, 224, 198, 0.35);
+  }
+  h1 {
+    margin: 0.14in 0 0.12in;
+    font-size: 46px;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  h2 {
+    margin: 0.08in 0 0.1in;
+    font-size: 33px;
+    line-height: 1.14;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #cdf546;
+  }
+  .lead {
+    font-size: 20px;
+    line-height: 1.45;
+    color: #c7ccd6;
+    max-width: 10.2in;
+    margin: 0;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 16px;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 16px;
+  }
+  .grid4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.11);
+    border-radius: 18px;
+    padding: 20px 22px;
+  }
+  .card.lime {
+    background: rgba(205, 245, 70, 0.08);
+    border-color: rgba(205, 245, 70, 0.35);
+  }
+  .card.lav {
+    background: rgba(139, 124, 255, 0.09);
+    border-color: rgba(139, 124, 255, 0.32);
+  }
+  .card p, .card li {
+    font-size: 14.5px;
+    line-height: 1.46;
+    color: #d6dbe3;
+    margin: 0;
+  }
+  ul {
+    margin: 6px 0 0;
+    padding-left: 18px;
+  }
+  li + li {
+    margin-top: 7px;
+  }
+  .big-stat {
+    font-size: 38px;
+    font-weight: 800;
+    color: #cdf546;
+    margin: 2px 0 6px;
+    letter-spacing: -0.02em;
+  }
+  .example-box {
+    background: linear-gradient(135deg, rgba(255, 138, 61, 0.16), rgba(255, 79, 147, 0.16), rgba(91, 108, 255, 0.18));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 18px;
+    padding: 18px 24px;
+    margin-top: 18px;
+  }
+  .example-box code, code {
+    font-family: "Cascadia Code", "Consolas", monospace;
+    font-size: 13.5px;
+    background: rgba(0, 0, 0, 0.35);
+    padding: 2px 6px;
+    border-radius: 6px;
+    color: #cdf546;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 14px;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    vertical-align: top;
+  }
+  th {
+    color: #cdf546;
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  td {
+    color: #dde1e8;
+    line-height: 1.38;
+  }
+  .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12.5px;
+    color: #8c93a0;
+    border-top: 1px solid rgba(255, 255, 255, 0.09);
+    padding-top: 12px;
+  }
+  .highlight {
+    color: #cdf546;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1: TITLE -->
+<section class="slide">
+  <div class="top">
+    <span>Scaler × Wispr Flow · Build for Bharat · Round 2</span>
+    <span class="pill">Theme: Livelihoods &amp; Small Business</span>
+  </div>
+  <div>
+    <h1>BOS — Bharat VoiceOS</h1>
+    <p class="lead">
+      A voice-first business operating system for Indian small businesses. One spoken sentence in any of
+      <span class="highlight">8 Indian languages</span> updates sales, credit (khata), inventory, customer dues,
+      and monthly GST returns—with a deterministic offline safety net and exact 30-minute undo.
+    </p>
+    <div class="example-box">
+      <p style="margin:0 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#ffb48a;font-weight:700;">Live End-to-End Voice Flow</p>
+      <p style="margin:0;font-size:17px;color:#ffffff;font-weight:600;">
+        “Ramesh ko 10 kilo chawal aur 5 litre tel udhaar diya”
+      </p>
+      <p style="margin:6px 0 0;font-size:14.5px;color:#d6dbe3;">
+        Voice / Wispr Flow → Resolver → Guardrail → Ledger + Inventory + Collections + Analytics →
+        <span class="highlight">“Ramesh Kumar को 10 किलो चावल, 5 लीटर तेल, ₹1,295 उधार में दर्ज। अब कुल ₹5,495 बाकी है।”</span> (spoken back in Hindi)
+      </p>
+    </div>
+    <div class="grid4">
+      <div class="card lime">
+        <h3>8 Languages</h3>
+        <p>English, Hindi, Kannada, Tamil, Telugu, Malayalam, Marathi, Bengali (plus Hinglish &amp; native scripts).</p>
+      </div>
+      <div class="card">
+        <h3>9 MSME Trades</h3>
+        <p>Kirana, Construction, Wholesale, Manufacturing, Logistics, Medical, Textile, Retail, Services.</p>
+      </div>
+      <div class="card">
+        <h3>10 Specialist Agents</h3>
+        <p>LangGraph workflow with ₹1L+ guardrail confirmation, stock/party checks, and exact reversal undo.</p>
+      </div>
+      <div class="card">
+        <h3>Built-In GST + UPI</h3>
+        <p>Auto-prepared GSTR-1 / GSTR-3B / CMP-08 returns with OTP filing + Bank/Merchant QR UPI matching.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Solo Builder: Nandhakumar Thirumurugan · GitHub: github.com/iammnandhaofkingsland/bos</span>
+    <span>Slide 1 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 2: PROBLEM & SOLUTION -->
+<section class="slide">
+  <div class="top">
+    <span>1 · Problem &amp; Solution</span>
+    <span class="pill pink">Why Typing Fails Shopkeepers</span>
+  </div>
+  <div>
+    <h2>Indian MSMEs speak their business—software forces them to type forms</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="color:#ff84b3;">The Problem</h3>
+        <ul>
+          <li><strong>Form fatigue during rush hours:</strong> Shop owners serve customers standing at the counter; opening 4–5 billing/inventory screens in English software breaks their workflow.</li>
+          <li><strong>Language &amp; script barrier:</strong> Owners think and speak in Hindi, Tamil, Kannada, Telugu, Malayalam, Marathi, Bengali, or code-mixed Hinglish (e.g., <em>"2 kilo cheeni udhaar"</em>).</li>
+          <li><strong>Fragmented ledgers:</strong> Cash/UPI sales, paper <em>khata</em> (credit dues), low-stock alerts, and monthly GST spreadsheets drift out of sync—leading to forgotten receivables and GST filing errors.</li>
+          <li><strong>Fear of mistakes:</strong> High-value typos or wrong customer names make non-technical owners distrust automated tools.</li>
+        </ul>
+      </div>
+      <div class="card lime">
+        <h3>How BOS Solves It</h3>
+        <ul>
+          <li><strong>One sentence in, books balanced:</strong> Dictate via <strong>Wispr Flow</strong> (hotkey/bubble) or browser/phone mic; BOS parses multi-item quantities, unit conversions (dozen/g/kg/ml/l), discounts, and returns in one turn.</li>
+          <li><strong>Same-language spoken confirmation:</strong> Replies aloud in the exact language spoken, with instant receipt cards and a live <em>"Behind the scenes"</em> agent trace.</li>
+          <li><strong>Guardrails + Exact Undo:</strong> Holds sales ≥ ₹1,00,000, unknown items, overselling, or missing names for confirmation; every DB write logs reversible effects for 30-minute undo.</li>
+          <li><strong>Zero-effort GST &amp; UPI:</strong> Spoken sales and verified QR payments flow directly into GSTR-1, GSTR-3B, and CMP-08 drafts—owner reviews, fixes flagged HSN codes in one tap, and approves via OTP.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Core Flow: Voice Command → Multi-Agent Execution → Books, Stock, Dues &amp; GST Updated</span>
+    <span>Slide 2 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 3: WHO IT IS FOR & MARKET -->
+<section class="slide">
+  <div class="top">
+    <span>2 · Who It Is For</span>
+    <span class="pill">Target Users &amp; Scale</span>
+  </div>
+  <div>
+    <h2>Built for India’s 6.3 crore+ MSMEs across retail, wholesale, services &amp; light manufacturing</h2>
+    <div class="grid3">
+      <div class="card lime">
+        <div class="big-stat">~6.3 Cr+</div>
+        <h3>Registered &amp; Informal MSMEs</h3>
+        <p>India’s MSME sector spans 63M+ enterprises (Udyam &amp; MSME Ministry estimates), over 95% micro-businesses run directly by owners/family on Android phones.</p>
+      </div>
+      <div class="card">
+        <div class="big-stat">~1.3 Cr+</div>
+        <h3>Kirana &amp; Local Retail Shops</h3>
+        <p>High-frequency counter sales, daily customer <em>udhaar</em> (credit), perishables/stock reorder needs, and heavy phone-based UPI QR collections.</p>
+      </div>
+      <div class="card">
+        <div class="big-stat">~1.4 Cr+</div>
+        <h3>GST-Registered Taxpayers</h3>
+        <p>Businesses filing monthly/quarterly GSTR-1, GSTR-3B, or Composition CMP-08 who struggle to reconcile daily bills, HSN codes, and B2B/B2C splits.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3>9 Tailored Business Modes Out of the Box (Zero Generic ERP Clutter)</h3>
+      <div class="grid3" style="margin-top:8px;gap:14px;">
+        <p><strong>1. Counter Trade:</strong> Kirana Store, Small Retail, Medical Distributor (batch/expiry alerts within 60 days).</p>
+        <p><strong>2. B2B &amp; Supply Chain:</strong> Construction Materials, Wholesale Distributor (sales orders + stock reservation + delivery queue).</p>
+        <p><strong>3. Production, Fleet &amp; Jobs:</strong> Manufacturing Unit, Textile Manufacturer, Logistics (trip dispatch + freight invoicing), Service Business.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Primary Persona: Counter/Field Owner on Android + Wispr Flow Bubble or Desktop Browser</span>
+    <span>Slide 3 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 4: CORE END-TO-END FLOWS -->
+<section class="slide">
+  <div class="top">
+    <span>Working Prototype · Core End-to-End Flows</span>
+    <span class="pill teal">What Works Today</span>
+  </div>
+  <div>
+    <h2>Five complete voice-to-ledger workflows running end-to-end</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Core Action</th>
+          <th style="width:32%;">Example Spoken / Wispr Flow Input</th>
+          <th style="width:50%;">What BOS Agents Execute Automatically</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Add Sale</strong><br>(Cash / UPI)</td>
+          <td><code>Sold 2 packets milk and 1 kg sugar for cash</code></td>
+          <td>Resolves catalog items &amp; prices → creates posted <code>Transaction</code> + GST invoice no → deducts stock → updates <em>Today’s BOS analysis</em> (`sales_today`, profit, bills) live.</td>
+        </tr>
+        <tr>
+          <td><strong>2. Add Credit</strong><br>(Khata + Safety)</td>
+          <td><code>Ramesh ko 10 kilo chawal aur 5 litre tel udhaar diya</code></td>
+          <td>Detects Hindi/Hinglish → matches <em>Ramesh Kumar</em> → debits khata (+₹1,295) → triggers WhatsApp reminder link → holds orders ≥ ₹1,00,000 or overselling at Guardrail.</td>
+        </tr>
+        <tr>
+          <td><strong>3. Add Stock</strong><br>(Purchase / In)</td>
+          <td><code>Bought 50 kg sugar from Gupta Wholesale for 2100 on credit</code></td>
+          <td>Adds +50 kg <code>StockMovement</code> → updates supplier payable balance → recalculates days-of-cover and clears low-stock reorder alerts.</td>
+        </tr>
+        <tr>
+          <td><strong>4. Add / Collect Dues</strong><br>(Cash / UPI)</td>
+          <td><code>Anita paid 500 cash</code> or auto-captured UPI QR SMS</td>
+          <td>Credits customer khata (reduces <em>To collect</em>) → logs <code>LedgerEntry</code> history → UPI matcher pairs PhonePe/GPay alerts with bank SMS &amp; splits dues vs. new sales.</td>
+        </tr>
+        <tr>
+          <td><strong>5. GST Filing</strong><br>(GSTR-1 / 3B)</td>
+          <td><code>Is mahine ka GST kitna hai?</code> + GST screen</td>
+          <td>Aggregates all voice &amp; UPI sales → suggests missing HSN codes &amp; rates → validates blockers → owner approves + enters OTP (<code>575757</code> sandbox / GSP) → generates ARN.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">
+    <span>446 automated pytest tests + 65 multilingual sentence library scenarios verified</span>
+    <span>Slide 4 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 5: WHAT IT DEPENDS ON & FALLBACKS -->
+<section class="slide">
+  <div class="top">
+    <span>3 · What It Depends On (And Failure / Cost Resilience)</span>
+    <span class="pill">Zero-Key Boot &amp; Fallbacks</span>
+  </div>
+  <div>
+    <h2>Every external AI or voice dependency has a deterministic fallback</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:18%;">Layer</th>
+          <th style="width:30%;">Primary Tool / Service</th>
+          <th style="width:52%;">What Happens If It Gets Costly or Stops Working?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Voice Input (STT)</strong></td>
+          <td><strong>Wispr Flow</strong> (Windows/Mac hotkey, Android bubble) · optional Sarvam AI (<code>saaras:v4</code>)</td>
+          <td>Falls back automatically to <strong>browser Web Speech API</strong> (<code>SpeechRecognition</code>) or Android native speech recognizer—and the command bar always accepts typed text. App boots with <strong>zero STT keys</strong>.</td>
+        </tr>
+        <tr>
+          <td><strong>Understanding (NLU)</strong></td>
+          <td><strong>Anthropic Claude</strong> (structured Pydantic output, optional)</td>
+          <td><code>understand.py</code> wraps Claude in try/catch and ships a full <strong>offline deterministic rules engine</strong> (<code>rules.py</code>) covering all 8 Indian scripts + Hinglish + Indian number words. If Claude is costly, rate-limited, or disabled, BOS still runs with zero downtime.</td>
+        </tr>
+        <tr>
+          <td><strong>Voice Output (TTS)</strong></td>
+          <td><strong>On-device <code>speechSynthesis</code></strong> (Edge has all 8 languages) · optional Google Cloud TTS / Sarvam <code>bulbul:v3</code></td>
+          <td>Uses free device/browser voices first; cloud TTS is strictly optional. If cloud TTS stops or exceeds quota, BOS shows full visual receipt cards and text replies cleanly without blocking transactions.</td>
+        </tr>
+        <tr>
+          <td><strong>Database &amp; Cache</strong></td>
+          <td><strong>PostgreSQL 16</strong> + optional Redis</td>
+          <td><code>docker-compose.yml</code> provisions local Postgres + Redis in one command; when <code>REDIS_URL</code> is empty, BOS switches cleanly to in-process memory cache.</td>
+        </tr>
+        <tr>
+          <td><strong>GST Portal Filing</strong></td>
+          <td>Built-in <strong>Sandbox / Practice Provider</strong> · pluggable GSP REST API</td>
+          <td>Practice mode works offline with OTP <code>575757</code> and <code>SBX</code> ARNs; if a GSP goes down, owners still get downloadable GSTR-1/3B JSON files for manual portal upload.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="foot">
+    <span>Design Principle: The shopkeeper’s billing counter must never stop when an external API fails</span>
+    <span>Slide 5 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 6: ARCHITECTURE & SAFETY -->
+<section class="slide">
+  <div class="top">
+    <span>Architecture &amp; Trustworthiness</span>
+    <span class="pill lav">Deterministic Books &amp; Audit Chain</span>
+  </div>
+  <div>
+    <h2>Built for real accounting accuracy—never float math, never silent overwrites</h2>
+    <div class="grid2">
+      <div class="card">
+        <h3>10-Node LangGraph Execution Pipeline</h3>
+        <ul>
+          <li><strong>Voice → Resolver:</strong> Phonetic + transliteration fuzzy matching resolves Indian-script spellings (<code>अरिसी</code>/<code>chawal</code> → Rice) and creates customer records only at execution.</li>
+          <li><strong>Guardrail Gate:</strong> Blocks or pauses unconfirmed writes ≥ ₹1,00,000, unknown items, overselling, ambiguous parties, or role violations (<code>driver</code> cannot book sales).</li>
+          <li><strong>Atomic Effects &amp; Exact Undo:</strong> Every write appends an <code>effect</code> record (<code>void_txn</code>, <code>ledger</code>, <code>stock</code>, <code>reserve</code>) inside one PostgreSQL transaction so <em>"undo"</em> / <em>"galat ho gaya"</em> reverses every side-effect cleanly.</li>
+          <li><strong>Hash-Chained Audit Log:</strong> Every action appends a SHA-256 hash-chained row (<code>AuditLog</code>) verifiable via <code>/v1/audit/verify</code>.</li>
+        </ul>
+      </div>
+      <div class="card lime">
+        <h3>Stack &amp; Cost Economics</h3>
+        <ul>
+          <li><strong>Backend:</strong> Python 3.12, FastAPI, SQLAlchemy 2 Async (<code>Numeric(14,2)</code> Decimal money), Alembic migrations, LangGraph.</li>
+          <li><strong>Frontends:</strong> Zero-build vanilla HTML/CSS/JS web console (works on low-RAM laptops &amp; patchy Wi-Fi) + Flutter Android shell with native SMS/notification UPI capture.</li>
+          <li><strong>Unit Cost in Default Mode:</strong> <strong>₹0 per voice transaction</strong> when using Wispr Flow / device speech + offline rules engine; LLM/cloud TTS enabled selectively only for complex multi-clause utterances or missing device voices.</li>
+          <li><strong>One-Command Self-Hosting:</strong> <code>docker compose up --build</code> runs everything on port <code>8080</code> with no <code>.env</code> or API keys required.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>Verified with 446 pytest tests, Ruff lint, and 21 end-to-end stage checks</span>
+    <span>Slide 6 / 7</span>
+  </div>
+</section>
+
+<!-- SLIDE 7: LAUNCH PLAN -->
+<section class="slide">
+  <div class="top">
+    <span>4 · Launch Plan</span>
+    <span class="pill">First Users &amp; Growth Loop</span>
+  </div>
+  <div>
+    <h2>How we reach our first 1,000 MSMEs and scale across India</h2>
+    <div class="grid3">
+      <div class="card lime">
+        <h3>Phase 1 · First 50 Shops (Weeks 1–4)</h3>
+        <ul>
+          <li><strong>Direct cluster onboarding:</strong> Walk into local kirana, medical, and hardware markets in Bengaluru / Chennai / Tier-2 hubs with Android APK + Wispr Flow setup.</li>
+          <li><strong>Zero-friction start:</strong> 2-minute onboarding with preloaded trade catalogs (<em>Common items</em>) so owners record their first voice sale on Day 1.</li>
+          <li><strong>Weekly accuracy loop:</strong> Capture misheard local item aliases and add them to the multilingual lexicon &amp; rules test suite.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Phase 2 · Organic Loops (Months 2–4)</h3>
+        <ul>
+          <li><strong>WhatsApp Khata Viral Loop:</strong> Every credit reminder sent from BOS carries the business’s clear summary—introducing neighboring retailers and wholesale suppliers to BOS.</li>
+          <li><strong>Auto UPI Capture Hook:</strong> Shopkeepers adopt BOS first just to track PhonePe/GPay/Bank SMS settlements without typing, then expand into stock &amp; dues.</li>
+          <li><strong>8-Language Edge/Mobile Voice:</strong> Regional language demos shared as short WhatsApp/Reels videos in local merchant associations.</li>
+        </ul>
+      </div>
+      <div class="card lav">
+        <h3 style="color:#b8b0ff;">Phase 3 · GST &amp; Channel Scale (Months 5+)</h3>
+        <ul>
+          <li><strong>CA &amp; Tax Practitioner Channel:</strong> Partner with local GST practitioners who want clean, HSN-tagged GSTR-1/3B JSON exports from small clients instead of shoebox paper bills.</li>
+          <li><strong>Freemium → SaaS Monetization:</strong> Free core voice ledger &amp; rules engine; paid tier for cloud AI/TTS, automated GSP GST filing, multi-staff roles, and credit/loan-readiness reports.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <span>BOS — One sentence in, books and GST done. · Contact: iammnandhaofkingsland/bos</span>
+    <span>Slide 7 / 7</span>
+  </div>
+</section>
+
+</body>
+</html>
